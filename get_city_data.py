@@ -37,17 +37,58 @@ city_list_india = [
 ]
 
 if __name__ == "__main__":
-    
-    usa_data = []
-    for city in tqdm(city_list_usa):
-        city_data = get_city_data(city)
-        usa_data.append(city_data)
+    while True:
+        usa_data = []
+        for city in tqdm(city_list_usa):
+            city_data = get_city_data(city)
+            usa_data.append(city_data)
 
-    india_data = []
-    for city in tqdm(city_list_india):
-        city_data = get_city_data(city)
-        india_data.append(city_data)
+        india_data = []
+        for city in tqdm(city_list_india):
+            city_data = get_city_data(city)
+            india_data.append(city_data)
 
-    #Save the data into database
-    #TODO Create a function to save the data into a database
-        
+        #Save the data into database
+        for data in usa_data:
+            city = data['city']
+            components = data['list'][0]['components']
+            timestamp = data['list'][0]['dt']
+
+            query = """
+            INSERT INTO air_quality_usa (city, timestamp, pm2_5, pm10, no2, o3, co, so2)
+            VALUES (%s, to_timestamp(%s), %s, %s, %s, %s, %s, %s)
+            """
+            values = (
+                city,
+                timestamp,
+                components.get('pm2_5'),
+                components.get('pm10'),
+                components.get('no2'),
+                components.get('o3'),
+                components.get('co'),
+                components.get('so2')
+            )
+            save_to_db(query, values)
+
+        for data in india_data:
+            city = data['city']
+            components = data['list'][0]['components']
+            timestamp = data['list'][0]['dt']
+
+            query = """
+            INSERT INTO air_quality_india (city, timestamp, pm2_5, pm10, no2, o3, co, so2)
+            VALUES (%s, to_timestamp(%s), %s, %s, %s, %s, %s, %s)
+            """
+            values = (
+                city,
+                timestamp,
+                components.get('pm2_5'),
+                components.get('pm10'),
+                components.get('no2'),
+                components.get('o3'),
+                components.get('co'),
+                components.get('so2')
+            )
+            save_to_db(query, values)
+        print("Data saved to database. Timestamp:", time.ctime())
+        time.sleep(600)

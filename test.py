@@ -63,7 +63,7 @@ for data in usa_data:
     #Get the air quality index if available
     components = data['list'][0]['components']
     air_quality = analyze_air_quality(components)
-    print(f"City: {city}, Air Quality: {air_quality}")
+    print(f"City: {city}, Air Quality: {air_quality['status']}")
 
 with open("india_city_data.json", "r") as f:
     india_data = json.load(f)
@@ -74,5 +74,5 @@ for data in india_data:
     #Get the air quality index if available
     components = data['list'][0]['components']
     air_quality = analyze_air_quality(components)
-    print(f"City: {city}, Air Quality: {air_quality}")
+    print(f"City: {city}, Air Quality: {air_quality['status']}")
     
